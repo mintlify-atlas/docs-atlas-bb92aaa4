@@ -1,7 +1,7 @@
 ---
-title: "Key Insights from the LinkedIn Job Market EDA"
+title: "Key Insights from HRIA LinkedIn Job Postings Study"
 sidebarTitle: "Key Insights"
-description: "The top analytical findings from HRIA's four-phase EDA: salary benchmarks, in-demand skills, industry leaders, experience premiums, and critical data quality conclusions."
+description: "HRIA's four-phase EDA key findings: salary benchmarks, in-demand skills, industry leaders, experience premiums, and data quality conclusions."
 ---
 
 Across four structured phases — exploration, cleaning, statistical analysis, and visualization — HRIA's EDA of 124,000+ LinkedIn job postings delivers a data-driven portrait of the tech and data talent market. These findings give DataTalent Solutions S.L. a defensible, evidence-based foundation for salary benchmarking, candidate sourcing strategy, and reskilling investment decisions. Understanding both what the data reveals *and* where its limits lie is essential to translating these results into reliable consulting outcomes.
@@ -115,14 +115,14 @@ The following table consolidates the most consequential data quality issues iden
 
 | Issue | Severity | Affected Analyses |
 |---|---|---|
-| 76% of postings have no salary data (MNAR) | **Critical** | Salary benchmarks |
+| 67.8% of postings have no salary data (MNAR) | **Critical** | Salary benchmarks |
 | 87.7% missing `remote_allowed` | **High** | Remote work analysis |
 | 99.1% missing `closed_time` | **High** | Hiring velocity |
 | 80.6% missing `applies` | **Medium** | Demand metrics |
-| 23.7% missing `experience_level` (imputed) | **Low** | Experience analysis |
+| 23.7% missing `formatted_experience_level` (imputed) | **Low** | Experience analysis |
 
 <Note>
-  Imputation of `experience_level` using job title keyword mapping recovered 23.7% of missing values with acceptable fidelity. All imputed values are flagged in the cleaned dataset and should be treated as estimates rather than ground truth in downstream analyses.
+  Imputation of `formatted_experience_level` using job title keyword mapping recovered 23.7% of missing values with acceptable fidelity. All imputed values are flagged in the cleaned dataset and should be treated as estimates rather than ground truth in downstream analyses.
 </Note>
 
 ---

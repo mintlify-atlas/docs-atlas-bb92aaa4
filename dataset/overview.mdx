@@ -1,7 +1,7 @@
 ---
 title: "LinkedIn Job Postings Dataset: Structure and Scale"
 sidebarTitle: "Overview"
-description: "The HRIA dataset comprises 11 interrelated CSV files with 123,849 LinkedIn job postings, 24,473 companies, and 213,768 skill assignments across 422 industries."
+description: "HRIA spans 11 interrelated CSV files: 123,849 LinkedIn job postings, 24,473 companies, and 213,768 skill assignments across 422 industries."
 ---
 
 The HRIA project is built on the **LinkedIn Job Postings** dataset published on [Kaggle](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings), a comprehensive scrape of real job listings from LinkedIn's public-facing search interface. The dataset was selected for its breadth — nearly 124K postings across hundreds of industries — and its relational richness: rather than a single flat file, the source is structured as 11 interrelated CSVs that mirror how LinkedIn organizes employer, job, and skills data internally. This structure makes it well-suited for multi-dimensional EDA, allowing HRIA to join salary ranges, company metadata, skill tagging, and benefit listings without relying on a single denormalized export. Beyond scale, the dataset captures real market signals — organic listings from a platform used by millions of active job seekers — which means the biases observed (missing salary disclosure, sparse remote status, underrepresentation of certain roles) are themselves meaningful findings rather than data artifacts.

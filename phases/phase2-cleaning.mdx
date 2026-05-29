@@ -1,7 +1,7 @@
 ---
 title: "Phase 2: Data Cleaning and Master Dataset Preparation"
 sidebarTitle: "Phase 2: Cleaning"
-description: "Phase 2 merges 11 CSVs into one 49-column master DataFrame, normalizes salaries, filters to data roles, removes outliers, and saves three output CSVs for downstream analysis."
+description: "Phase 2 merges 11 CSVs into a 49-column master, normalizes salaries, isolates 19,725 data roles, removes 247 outliers, and writes three clean output files."
 ---
 
 Phase 2 transforms the 11 raw, profiled CSV files from Phase 1 into a single, analysis-ready master DataFrame. By the end of this phase, every salary figure is expressed in annual USD, every data-related role has been isolated from the broader 123,849-row dataset, and statistical outliers have been removed via IQR fencing. The three output CSVs produced here are the sole inputs for all Phase 3 and Phase 4 analyses, making this phase the most critical data-quality checkpoint in the entire HRIA pipeline.
@@ -137,13 +137,13 @@ The lower fence is clamped to a business-logic floor of **$10,000/year** to catc
 
 | File | Rows | Columns | Contents |
 |------|------|---------|---------|
-| `data_roles_master.csv` | 19,725 | 36 | All data-related postings, all columns, including nulls in salary |
-| `data_roles_salario.csv` | 6,108 | 36 | Data-related postings with clean, IQR-filtered `salary_annual` |
-| `master_completo.csv` | 123,849 | 36 | Full cleaned dataset (all roles) for market-wide comparisons |
+| `data_roles_completo.csv` | 19,725 | 50 | All data-related postings, all columns, including nulls in salary |
+| `data_roles_salario.csv` | 6,108 | 50 | Data-related postings with clean, IQR-filtered `salary_annual` |
+| `data_maestro_completo.csv` | 123,849 | 49 | Full cleaned dataset (all roles) for market-wide comparisons |
 
 <Tip>
   Always use **`data_roles_salario.csv`** as the input for any salary-related analysis. It is the
   only file that has been through the full normalization and IQR-filtering pipeline. Using
-  `data_roles_master.csv` or `master_completo.csv` directly for salary statistics will include
-  nulls and extreme outliers that will skew every metric.
+  `data_roles_completo.csv` or `data_maestro_completo.csv` directly for salary statistics will
+  include nulls and extreme outliers that will skew every metric.
 </Tip>

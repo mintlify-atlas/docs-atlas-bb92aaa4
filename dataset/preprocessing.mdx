@@ -1,5 +1,5 @@
 ---
-title: "Data Preprocessing: Merging, Cleaning, and Feature Engineering"
+title: "Data Preprocessing: Merging, Normalizing, and Cleaning"
 sidebarTitle: "Preprocessing"
 description: "How HRIA merges 11 CSVs into one master DataFrame, normalizes salaries to annual USD, removes outliers, and produces three publication-ready output files."
 ---
@@ -99,18 +99,24 @@ This yields **19,725 postings** — **15.9%** of the total corpus. The filtered 
 Salary figures in the raw data are quoted in four different pay periods (HOURLY, MONTHLY, WEEKLY, YEARLY). To make them comparable, every salary value is converted to **annual USD** using the following function, applied row-wise:
 
 ```python
+HOURS_YEAR = 2080  # 40 h/week × 52 weeks
+
 def annual_salary(row):
     """Normalize salary to annual USD based on pay period."""
-    period = str(row.get('sal_pay_period', '')).upper()
-    for col in ['sal_med', 'sal_max', 'sal_min',
-                'med_salary', 'max_salary', 'min_salary']:
-        val = row.get(col)
-        if pd.notna(val) and val > 0:
-            if period == 'HOURLY':  return val * 2080   # 40h × 52w
-            if period == 'MONTHLY': return val * 12
-            if period == 'WEEKLY':  return val * 52
-            return val  # YEARLY or unknown
-    return np.nan
+    # Priority: sal_med > sal_max > sal_min > fields from postings
+    for field in ['sal_med', 'sal_max', 'sal_min',
+                  'med_salary', 'max_salary', 'min_salary']:
+        val = row.get(field)
+        if not pd.isna(val):
+            break
+    else:
+        return np.nan
+
+    period = str(row.get('sal_period', row.get('pay_period', ''))).upper()
+    if 'HOUR'  in period: return val * HOURS_YEAR   # 40h × 52w
+    if 'MONTH' in period: return val * 12
+    if 'WEEK'  in period: return val * 52
+    return val  # YEARLY or other -> assumed annual
 
 data_roles['salary_annual'] = data_roles.apply(annual_salary, axis=1)
 ```
