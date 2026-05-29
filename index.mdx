@@ -1,20 +1,75 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "HRIA: HR Intelligence & Bias Analysis"
+sidebarTitle: "Home"
+description: "A multi-phase EDA pipeline that dissects 124K LinkedIn job postings to reveal salary patterns, skill demand, and 8 structural data biases in the tech job market."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+HRIA is a structured, reproducible exploratory data analysis project built for **DataTalent Solutions S.L.**, an HR consultancy specializing in tech and data-role recruitment. Across five Jupyter notebooks, the project ingests 11 interrelated CSV files from the LinkedIn Job Postings dataset, merges them into a single master dataset, and delivers statistical analysis, bias detection, and visualization — ready to inform talent strategy and fair hiring decisions.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Understand the project goals, methodology, and the business questions it answers.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Clone the repo, install dependencies, and run your first notebook in minutes.
+  </Card>
+  <Card title="Dataset Overview" icon="database" href="/dataset/overview">
+    Explore the 11-file LinkedIn dataset structure and its 123,849 job postings.
+  </Card>
+  <Card title="Bias Analysis" icon="scale-balanced" href="/bias/overview">
+    Discover the 8 structural biases detected in the data and their business impact.
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## What HRIA Does
+
+HRIA answers five core business questions for tech-focused HR teams:
+
+<Steps>
+  <Step title="Explore the raw data">
+    Phase 1 loads all 11 CSV files, profiles their shape, missing-value patterns, and relational structure — establishing a clear picture of data quality before any transformation.
+  </Step>
+  <Step title="Clean and merge">
+    Phase 2 joins all tables into one master DataFrame, normalizes salaries to annual USD, filters to data-related roles, and removes outliers — producing three publication-ready CSVs.
+  </Step>
+  <Step title="Analyze statistically">
+    Phase 3 computes descriptive statistics, correlation matrices, and groupby summaries by experience level, contract type, industry, and skill — and formally identifies 8 data biases.
+  </Step>
+  <Step title="Visualize and conclude">
+    Phase 4 produces 12+ charts — salary distributions, skill comparisons, heatmaps, and reskilling ROI — with written interpretation and actionable recommendations.
+  </Step>
+</Steps>
+
+## Analysis at a Glance
+
+| Metric | Value |
+|---|---|
+| Total job postings | 123,849 |
+| Data-role postings | 19,725 |
+| Postings with clean salary | 6,108 |
+| Median annual salary (data roles) | ~$124,800 |
+| Skill categories covered | 35 |
+| Industries represented | 422 |
+| Biases formally detected | 8 |
+| Visualizations produced | 12+ |
+
+<CardGroup cols={3}>
+  <Card title="Phase 1: Exploration" icon="magnifying-glass" href="/phases/phase1-exploration">
+    Load and profile all 11 source files.
+  </Card>
+  <Card title="Phase 2: Cleaning" icon="broom" href="/phases/phase2-cleaning">
+    Merge, normalize, and filter the dataset.
+  </Card>
+  <Card title="Phase 3: Statistics" icon="chart-bar" href="/phases/phase3-statistics">
+    Descriptive stats, correlations, and bias detection.
+  </Card>
+  <Card title="Phase 4: Visualization" icon="chart-line" href="/phases/phase4-visualization">
+    12+ charts and final recommendations.
+  </Card>
+  <Card title="Key Insights" icon="lightbulb" href="/findings/key-insights">
+    Top findings across all four phases.
+  </Card>
+  <Card title="Recommendations" icon="clipboard-list" href="/findings/recommendations">
+    Actionable strategy for DataTalent Solutions.
+  </Card>
+</CardGroup>

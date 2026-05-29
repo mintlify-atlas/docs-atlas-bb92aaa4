@@ -1,0 +1,77 @@
+---
+title: "Geographic Bias: A US-Centric Dataset Misrepresenting the Spanish Market"
+sidebarTitle: "Geographic Bias"
+description: "The LinkedIn dataset is overwhelmingly US-centric. For DataTalent Solutions S.L., salary and skill benchmarks require significant adjustment before applying to the Spanish labor market."
+---
+
+The LinkedIn Job Postings dataset is a product of LinkedIn's global user base — but that base is not globally uniform. The United States dominates LinkedIn adoption, job posting volume, and employer engagement. For a general-purpose labor market analysis, this skew is a caveat. For **DataTalent Solutions S.L.**, a Spanish HR consultancy building talent intelligence products for Spanish and EU clients, this skew is a fundamental threat to analytical validity. Every salary figure, every skill ranking, and every industry distribution derived from the full dataset reflects American labor market dynamics far more than Spanish ones. Using these figures without geographic filtering will produce recommendations that are confidently wrong.
+
+## The Numbers
+
+- The **majority of postings** in the dataset originate from the United States, making it the dominant geography by a wide margin
+- **Spanish postings** represent a small minority of the total dataset — sufficient for exploratory analysis but insufficient for robust statistical inference across all industries
+- **Median annual salary in the full dataset: $124,800** — a figure that reflects US compensation norms, not Spanish labor market rates
+- Spanish salaries for equivalent roles are structurally lower due to differences in cost of living, collective bargaining frameworks, and labor market regulation under Spanish and EU law
+- **Top global skills** (IT, DATA, MGMT) rank similarly across all geographies in aggregate — but the specific tools, certifications, and seniority levels demanded by Spanish employers differ meaningfully from US job descriptions
+
+<Note>
+  Spanish labor law, collective agreements (*convenios colectivos*), and EU data regulations create a distinct hiring context. Skill taxonomies and salary bands derived from US postings are not directly portable to Spanish HR practice.
+</Note>
+
+## Impact on Analysis
+
+### Salary Benchmarks
+
+The $124,800 median annual salary figure cited in HRIA Phase 3 and Phase 4 analyses is a **US market benchmark**. Applying it to Spanish client engagements without adjustment would:
+
+- Overstate competitive salary thresholds for Spanish roles by a significant margin
+- Distort compensation recommendations for DataTalent Solutions' Spanish clients
+- Create misleading "talent shortage" signals when Spanish salaries appear low only because they are compared to a US baseline
+
+### Skill Demand Rankings
+
+The top-ranked skill categories globally — **IT, DATA, MGMT** — are derived from a predominantly US job market. Differences between the Spanish and global markets include:
+
+- **Language requirements**: Spanish postings frequently require Spanish language fluency and EU work authorization — requirements invisible in this dataset's skill taxonomy
+- **Tool preferences**: Spanish employers may prioritize different ERP systems, regulatory compliance tools, or industry-specific software not prominently represented in US job descriptions
+- **Seniority calibration**: the US market's emphasis on senior individual contributor roles (Staff Engineer, Principal Data Scientist) may not match Spanish organizational structures
+
+### Industry Distribution
+
+The dataset is skewed toward US-dominant sectors: **Software Development, IT Services, Finance**. Spanish labor market priorities differ, with stronger representation in:
+
+- Tourism and hospitality
+- Manufacturing and industrial sectors
+- Public administration and EU-funded project roles
+- Agricultural and logistics sectors
+
+Demand signals from underrepresented Spanish industries will be statistically swamped by US industry volume.
+
+## Visualization Reference
+
+**Phase 4, Visualization 3** directly addresses this bias by comparing global market skill demand against Spain-specific skill demand. This side-by-side comparison quantifies the gap between what the dataset says globally and what the Spanish market actually demands — and should be consulted before drawing any Spain-facing conclusions from aggregate skill rankings.
+
+<Tip>
+  Always apply a `comp_country == 'ES'` filter before presenting skill demand or salary figures to Spanish clients. Report sample sizes prominently so stakeholders understand the confidence level of Spain-specific estimates.
+</Tip>
+
+## Mitigation
+
+The primary mitigation is **geographic subsetting**: filter all analyses to Spanish or EU postings before drawing market-specific conclusions. Acknowledge US benchmark limitations explicitly in any report that uses the full dataset for context.
+
+```python
+# Filter to Spanish market
+spain_df = df[df['comp_country'].str.upper() == 'ES']
+print(f"Spanish postings: {len(spain_df)} of {len(df)} total")
+spain_salary = spain_df['salary_annual'].median()
+us_salary = df[df['comp_country'].str.upper() == 'US']['salary_annual'].median()
+print(f"Spain median: ${spain_salary:,.0f} vs US median: ${us_salary:,.0f}")
+```
+
+| Mitigation Strategy | Application |
+|---|---|
+| **Geographic filtering** | Apply `comp_country == 'ES'` or EU-country filter before all client-facing analysis |
+| **Sample size disclosure** | Always report the n for Spain-specific subsets alongside estimates |
+| **External benchmarking** | Supplement with INE (Instituto Nacional de Estadística) wage data and Infojobs Spain reports |
+| **Relative comparisons** | When US data must be used, frame it as a comparative reference point, not an absolute benchmark |
+| **EU context framing** | Position Spain within the EU labor market context using Eurostat data where available |

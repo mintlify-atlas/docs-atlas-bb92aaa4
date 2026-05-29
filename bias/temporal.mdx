@@ -1,0 +1,87 @@
+---
+title: "Temporal Bias: Uneven Distribution of Job Postings Over Time"
+sidebarTitle: "Temporal Bias"
+description: "Job posting volumes on LinkedIn fluctuate seasonally and by economic cycle. The dataset's time window shapes which industries, roles, and salary levels appear most common."
+---
+
+Temporal bias occurs when a dataset over-represents a specific time period in a way that distorts aggregate conclusions. Job markets are not static — they surge during economic expansions, contract during recessions, and fluctuate seasonally within any given year. A dataset that captures more postings from a tech hiring boom than from a correction period will produce salary estimates, skill demand rankings, and role frequency counts that reflect the boom's conditions, not the market's typical state. The LinkedIn Job Postings dataset has a defined time window, and understanding what that window captured — and what it missed — is essential for interpreting every aggregate figure it produces.
+
+## Relevant Columns
+
+The dataset contains four time-related columns, with very different data quality profiles:
+
+| Column | Description | Data Quality |
+|---|---|---|
+| `listed_time` | Unix timestamp (ms) when the posting went live on LinkedIn | Generally populated |
+| `original_listed_time` | Unix timestamp (ms) of the original listing (may differ if reposted) | Generally populated |
+| `expiry` | Unix timestamp (ms) of posting expiration | Partially populated |
+| `closed_time` | Unix timestamp (ms) when the posting was closed/filled | **99.1% null** |
+
+The near-total absence of `closed_time` data means the dataset provides no reliable signal for *when* jobs were filled — only when they were posted. This compounds the survivorship bias problem described in the [Survivorship Bias](/bias/survivorship) page.
+
+## The Core Problem
+
+Job posting activity on LinkedIn follows the macroeconomic cycle closely. The period from roughly **2021 through early 2022** was characterized by an unprecedented tech hiring surge — the so-called "Great Resignation" period drove aggressive headcount expansion across the technology sector, pushing salaries, posting volumes, and competition for talent to historic highs. The period beginning in **late 2022 and accelerating through 2023** saw a sharp reversal: mass layoffs at major tech companies, hiring freezes, and a significant reduction in open roles.
+
+If the dataset's collection window over-represents the boom period:
+
+- **Salary figures will be inflated** relative to the market's long-run baseline
+- **Demand for high-skill tech roles** (ML Engineers, Data Scientists, Cloud Architects) will appear higher than it is in a normalized market
+- **Benefit and compensation package competitiveness** will appear elevated
+
+If the window over-represents the contraction period:
+
+- **Salary figures will be deflated**
+- **Posting volumes** will understate baseline market activity
+- **Niche and survival-hiring roles** (operations, finance, essential functions) will be over-represented relative to growth roles
+
+<Warning>
+  Never present aggregate salary or demand figures from this dataset without reporting the time window they cover. A $124,800 median salary from a 2021–2022 boom window is not comparable to a $110,000 median from a 2023 contraction window.
+</Warning>
+
+## Seasonal Patterns
+
+Beyond macroeconomic cycles, job postings follow predictable seasonal rhythms:
+
+- **Q1 (January–March)**: high — new annual budgets unlock headcount approvals
+- **Q2 (April–June)**: moderate — steady hiring with spring recruiting cycles
+- **Q3 (July–August)**: lower — hiring slows during summer vacation periods
+- **Q4 (October–December)**: mixed — October surge, then November–December slowdown before year-end
+
+A dataset that over-represents Q1 will show higher average posting volumes than one that over-represents Q3.
+
+## Visualization Reference
+
+**Phase 4, Visualization 5** shows the distribution of job postings over time, revealing the temporal shape of the dataset's coverage window. Consulting this visualization before drawing conclusions about market activity levels will contextualize whether observed volumes and salary levels are boom-period, contraction-period, or seasonally elevated figures.
+
+## Impact on Analysis
+
+| Analysis Type | Temporal Bias Risk |
+|---|---|
+| Absolute salary benchmarks | High — salary levels shift significantly with macroeconomic cycle |
+| Skill demand rankings | Medium — top skills are relatively stable; volume shifts more than rank |
+| Industry representation | Medium — growth industries dominate boom periods; defensive industries dominate contractions |
+| Geographic demand | Low-medium — geographic rank order is relatively stable |
+| Posting volume trends | Critical — volume is directly a function of the time window captured |
+
+## Mitigation
+
+```python
+df['listed_dt'] = pd.to_datetime(df['listed_time'], unit='ms')
+monthly_postings = df.groupby(df['listed_dt'].dt.to_period('M')).size()
+print(monthly_postings.sort_index())
+```
+
+<Tip>
+  Run this code first on any new analysis. The output will tell you immediately whether the dataset is boom-period heavy, contraction-period heavy, or reasonably balanced — shaping how you frame every subsequent conclusion.
+</Tip>
+
+Additional mitigation strategies:
+
+| Strategy | Description |
+|---|---|
+| **Date range filtering** | Use `df[df['listed_dt'].between('2022-01-01', '2022-12-31')]` to scope analyses to a specific calendar year |
+| **Time window disclosure** | Always report the date range covered in any published analysis or client deliverable |
+| **Trend decomposition** | Separate secular trend (market growth) from cyclical variation (boom/bust) when presenting multi-year data |
+| **Rolling averages** | Use 3-month or 6-month rolling averages for salary and volume metrics to smooth seasonal noise |
+| **Period-specific subsetting** | Create explicit "boom period" and "contraction period" subsets when clients need cycle-aware benchmarks |

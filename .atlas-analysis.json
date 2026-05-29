@@ -1,0 +1,84 @@
+{
+  "projectType": "ai-ml",
+  "projectName": "HRIA — HR Intelligence & Bias Analysis",
+  "projectDescription": "A multi-phase exploratory data analysis (EDA) project that analyzes LinkedIn job posting data to surface salary patterns, skill demand, industry trends, and systemic biases in the data science / tech job market.",
+  "theme": "luma",
+  "primaryColor": "#4F6AF0",
+  "lightColor": "#EEF1FE",
+  "darkColor": "#1E2A6E",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Dataset",
+            "pages": [
+              "dataset/overview",
+              "dataset/schema",
+              "dataset/preprocessing"
+            ]
+          },
+          {
+            "group": "Analysis Phases",
+            "pages": [
+              "phases/phase1-exploration",
+              "phases/phase2-cleaning",
+              "phases/phase3-statistics",
+              "phases/phase4-visualization"
+            ]
+          },
+          {
+            "group": "Bias Analysis",
+            "pages": [
+              "bias/overview",
+              "bias/mnar-salary",
+              "bias/geographic",
+              "bias/selection",
+              "bias/gender-proxy",
+              "bias/temporal",
+              "bias/skill-aggregation",
+              "bias/survivorship",
+              "bias/applies-undercounting"
+            ]
+          },
+          {
+            "group": "Findings & Recommendations",
+            "pages": [
+              "findings/key-insights",
+              "findings/recommendations"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-phase EDA pipeline across 11 interrelated LinkedIn job-posting CSV files",
+    "Automated salary normalization from hourly/weekly/monthly to annual USD",
+    "IQR + Z-score outlier removal for clean salary subsets",
+    "GroupBy & pivot-table analysis by experience level, contract type, and industry",
+    "Detection and quantification of 8 structural data biases (MNAR, geographic, selection, gender proxy, temporal, skill aggregation, survivorship, applies undercounting)",
+    "12+ statistical visualizations including boxplots, heatmaps, scatter plots, and confidence-interval bar charts",
+    "Reskilling ROI analysis for junior-to-data-role transitions",
+    "Reproducible Jupyter notebooks runnable on Google Colab or local Jupyter"
+  ],
+  "publicApiSurface": [
+    "Fase1_Exploracion_Inicial.ipynb — initial data loading and EDA of 11 CSV files",
+    "Fase2_Limpieza_Preparacion.ipynb — multi-table JOIN, cleaning, feature engineering, output CSVs",
+    "Fase3_Analisis_Estadistico_Sesgos.ipynb — descriptive stats, correlations, groupby analysis, bias detection",
+    "Fase3_1_Informe_de_Sesgos.ipynb — deep-dive report on all 8 biases",
+    "Phase4_Visualization.ipynb — 12+ visualizations and final recommendations",
+    "data_maestro_completo.csv — full merged master dataset (123,849 rows × 49 cols)",
+    "data_roles_completo.csv — data-role-filtered dataset (19,725 rows × 50 cols)",
+    "data_roles_salario.csv — clean salary subset (6,108 rows × 50 cols)",
+    "annual_salary() — custom function to normalize salaries to annual USD"
+  ]
+}

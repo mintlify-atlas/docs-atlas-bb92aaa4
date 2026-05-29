@@ -1,72 +1,75 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "HRIA — HR Intelligence & Bias Analysis",
+  "theme": "luma",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "primary": "#4F6AF0",
+    "light": "#EEF1FE",
+    "dark": "#1E2A6E"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/MajoRodri/HRIA"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/MajoRodri/HRIA"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Dataset",
+            "pages": [
+              "dataset/overview",
+              "dataset/schema",
+              "dataset/preprocessing"
+            ]
+          },
+          {
+            "group": "Analysis Phases",
+            "pages": [
+              "phases/phase1-exploration",
+              "phases/phase2-cleaning",
+              "phases/phase3-statistics",
+              "phases/phase4-visualization"
+            ]
+          },
+          {
+            "group": "Bias Analysis",
+            "pages": [
+              "bias/overview",
+              "bias/mnar-salary",
+              "bias/geographic",
+              "bias/selection",
+              "bias/gender-proxy",
+              "bias/temporal",
+              "bias/skill-aggregation",
+              "bias/survivorship",
+              "bias/applies-undercounting"
+            ]
+          },
+          {
+            "group": "Findings & Recommendations",
+            "pages": [
+              "findings/key-insights",
+              "findings/recommendations"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
